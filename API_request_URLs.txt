@@ -1,0 +1,17 @@
+API request URLs used in the application (Open-Meteo, no API key required)
+Base: https://api.open-meteo.com/v1/forecast
+
+1) Gujjar Khan City
+https://api.open-meteo.com/v1/forecast?latitude=33.2533&longitude=73.3053&current=temperature_2m,relative_humidity_2m,wind_speed_10m&wind_speed_unit=kmh&timezone=auto
+
+2) Daultala
+https://api.open-meteo.com/v1/forecast?latitude=33.1989&longitude=73.1411&current=temperature_2m,relative_humidity_2m,wind_speed_10m&wind_speed_unit=kmh&timezone=auto
+
+3) Mandra
+https://api.open-meteo.com/v1/forecast?latitude=33.3167&longitude=73.1833&current=temperature_2m,relative_humidity_2m,wind_speed_10m&wind_speed_unit=kmh&timezone=auto
+
+Search bar (geocoding) request used for places other than the 3 locations (Nominatim / OpenStreetMap):
+https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pk&q=<search text>
+
+Satellite basemap tiles (Esri World Imagery):
+https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}

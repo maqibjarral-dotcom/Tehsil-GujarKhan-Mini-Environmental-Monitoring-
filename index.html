@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Environmental Monitoring Web GIS - Gujjar Khan</title>
+
+  <!-- OpenLayers CSS + JS (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v9.2.4/ol.css">
+  <script src="https://cdn.jsdelivr.net/npm/ol@v9.2.4/dist/ol.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; }
+    header { background: #1b4332; color: #fff; padding: 10px 16px; }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 2px 0 0; font-size: 13px; opacity: .85; }
+    #map { width: 100%; height: calc(100vh - 62px); position: relative; }
+
+    /* Search bar */
+    #searchbox {
+      position: absolute; top: 74px; left: 50px; z-index: 20;
+      display: flex; background: #fff; border-radius: 6px;
+      box-shadow: 0 1px 6px rgba(0,0,0,.4); overflow: hidden;
+    }
+    #searchbox input { border: none; padding: 9px 12px; width: 260px; font-size: 14px; outline: none; }
+    #searchbox button { border: none; background: #1b4332; color: #fff; padding: 0 14px; cursor: pointer; font-size: 14px; }
+    #searchbox button:hover { background: #2d6a4f; }
+    #searchbox button#resetBtn { background: #c1121f; border-left: 1px solid #fff; }
+    #searchbox button#resetBtn:hover { background: #9d0208; }
+    #searchmsg {
+      position: absolute; top: 118px; left: 50px; z-index: 20; background: #fff;
+      padding: 4px 10px; border-radius: 6px; font-size: 12px; display: none;
+      box-shadow: 0 1px 5px rgba(0,0,0,.3);
+    }
+
+    /* Basemap switcher */
+    #basemaps {
+      position: absolute; top: 74px; right: 12px; z-index: 20; background: #fff;
+      padding: 8px 12px; border-radius: 6px; font-size: 13px; box-shadow: 0 1px 6px rgba(0,0,0,.4);
+    }
+    #basemaps b { display: block; margin-bottom: 4px; }
+    #basemaps label { display: block; cursor: pointer; margin: 2px 0; }
+
+    /* Popup */
+    .ol-popup {
+      position: absolute; background: #fff; padding: 10px 14px;
+      border-radius: 8px; border: 1px solid #ccc;
+      box-shadow: 0 2px 8px rgba(0,0,0,.3);
+      min-width: 220px; font-size: 14px; z-index: 50;
+    }
+    .ol-popup:after {
+      content: ""; position: absolute; top: 100%; left: 50%;
+      border: 10px solid transparent; border-top-color: #fff; margin-left: -10px;
+    }
+    .ol-popup h3 { margin: 0 0 6px; font-size: 16px; }
+    .ol-popup table { width: 100%; border-collapse: collapse; }
+    .ol-popup td { padding: 2px 0; }
+    #popup-closer { position: absolute; top: 4px; right: 8px; text-decoration: none; color: #555; font-size: 18px; }
+
+    /* Legend */
+    #legend {
+      position: absolute; bottom: 24px; left: 12px; background: #fff;
+      padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc;
+      font-size: 13px; z-index: 10; box-shadow: 0 1px 5px rgba(0,0,0,.25);
+    }
+    #legend b { display: block; margin-bottom: 4px; }
+    .lg { display: flex; align-items: center; margin: 2px 0; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; border: 1px solid #333; }
+    #status { position: absolute; bottom: 24px; right: 12px; background: #fff; padding: 5px 10px;
+      border-radius: 6px; border: 1px solid #ccc; font-size: 12px; z-index: 10; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mini Environmental Monitoring Web GIS</h1>
+    <p>Current weather at 3 locations in Gujjar Khan, Punjab, Pakistan (Open-Meteo API + OpenLayers)</p>
+  </header>
+
+  <div id="map"></div>
+
+  <!-- Search bar -->
+  <div id="searchbox">
+    <input id="searchInput" type="text" placeholder="Search place (e.g. Daultala, Rawalpindi)..." autocomplete="off">
+    <button id="searchBtn">Search</button>
+    <button id="resetBtn" title="Reset map">Reset</button>
+  </div>
+  <div id="searchmsg"></div>
+
+  <!-- Basemap switcher -->
+  <div id="basemaps">
+    <b>Base Map</b>
+    <label><input type="radio" name="bm" value="satellite" checked> Satellite</label>
+    <label><input type="radio" name="bm" value="osm"> Street (OSM)</label>
+  </div>
+
+  <div id="status">Loading weather...</div>
+
+  <div id="legend">
+    <b>Temperature (&deg;C)</b>
+    <div class="lg"><span class="dot" style="background:#2b83ba"></span>Below 10 (Cold)</div>
+    <div class="lg"><span class="dot" style="background:#1a9641"></span>10 - 15 (Cool)</div>
+    <div class="lg"><span class="dot" style="background:#fdae61"></span>15 - 20 (Mild)</div>
+    <div class="lg"><span class="dot" style="background:#d7191c"></span>Above 20 (Warm)</div>
+  </div>
+
+  <div id="popup" class="ol-popup">
+    <a href="#" id="popup-closer">&times;</a>
+    <div id="popup-content"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
